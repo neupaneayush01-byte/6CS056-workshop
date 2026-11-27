@@ -1,20 +1,19 @@
+<nav>
+    @guest
+        <a href="{{ route('register') }}">Register</a>
 
-<nav class="navbar">
+        <a href="{{ route('login') }}">Login</a>
+    @endguest
 
-    <a href="{{ url('/') }}" class="brand">
-        Training Institute
-    </a>
+    @auth
+        <a href="{{ route('courses.index') }}">Courses</a>
 
-    <div>
-        <a href="{{ route('students.index') }}"
-           class="{{ request()->routeIs('students.*') ? 'active' : '' }}">
-            Students
-        </a>
+        <a href="{{ route('students.index') }}">Students</a>
 
-        <a href="{{ route('courses.index') }}"
-           class="{{ request()->routeIs('courses.*') ? 'active' : '' }}">
-            Courses
-        </a>
-    </div>
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
 
+            <button type="submit">Log Out</button>
+        </form>
+    @endauth
 </nav>
