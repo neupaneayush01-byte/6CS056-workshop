@@ -16,12 +16,35 @@ class CourseController extends Controller
         $user = auth()->user();
 
         $courses = $user->role === 'admin'
-            ? Course::all()
-            : $user->courses;
+            ? Course::latest()->get()
+            : $user->courses()->latest()->get();
 
         return view('course.list', [
             'courses' => $courses,
         ]);
+    }
+
+    // Search courses using Fetch API.
+    public function search(Request $request)
+    {
+        $search = $request->input('search', '');
+
+        $user = $request->user();
+
+        // Admin can search all courses.
+        if ($user->role === 'admin') {
+            $query = Course::query();
+        } else {
+            // Normal users can search only their own courses.
+            $query = $user->courses();
+        }
+
+        // Search by course name.
+        $query->where('name', 'like', '%' . $search . '%');
+
+        $courses = $query->latest()->get();
+
+        return response()->json($courses);
     }
 
     // Display the course creation form.
