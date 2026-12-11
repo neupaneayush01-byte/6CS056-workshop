@@ -1,4 +1,3 @@
-
 @props(['title' => 'Home'])
 
 <!DOCTYPE html>
@@ -13,7 +12,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="min-h-screen flex flex-col bg-gray-50">
+<body class="min-h-screen flex flex-col bg-gray-50 text-gray-800">
 
     <x-navbar />
 

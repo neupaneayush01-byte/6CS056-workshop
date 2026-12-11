@@ -1,3 +1,4 @@
+
 @php
     $course = $course ?? new \App\Models\Course(['is_active' => true]);
 @endphp
@@ -11,6 +12,7 @@
 <x-form-textarea
     name="description"
     label="Description"
+    rows="4"
     :value="$course->description"
 />
 
@@ -31,10 +33,17 @@
     :value="$course->fee"
 />
 
-<div class="form-group">
-    <label for="difficulty">Difficulty</label>
+<div class="mb-5">
+    <label for="difficulty"
+           class="block mb-2 text-sm font-medium text-gray-700">
+        Difficulty
+    </label>
 
-    <select id="difficulty" name="difficulty">
+    <select
+        id="difficulty"
+        name="difficulty"
+        class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+    >
         @foreach (['Easy', 'Medium', 'Hard'] as $level)
             <option
                 value="{{ $level }}"
@@ -46,11 +55,11 @@
     </select>
 
     @error('difficulty')
-        <p class="error">{{ $message }}</p>
+        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
     @enderror
 </div>
 
-<div class="form-group checkbox">
+<div class="mb-5 flex items-center gap-2">
     <input type="hidden" name="is_active" value="0">
 
     <input
@@ -59,7 +68,10 @@
         name="is_active"
         value="1"
         @checked(old('is_active', $course->is_active))
+        class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
     >
 
-    <label for="is_active">Active</label>
+    <label for="is_active" class="text-sm font-medium text-gray-700">
+        Active
+    </label>
 </div>
